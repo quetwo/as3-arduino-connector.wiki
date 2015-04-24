@@ -1,7 +1,7 @@
 #summary Frequently Asked Questions
 #labels Featured,Phase-Implementation,Phase-Deploy
 
-==Common Errors==
+**Common Errors**
 Below is a list of reported errors that have come up, and how to fix them.
 
 ===The file pthreadGC2.dll is missing or not loaded===
