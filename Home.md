@@ -34,15 +34,19 @@ protected function closeApp(event:Event):void
 ﻿  arduino.dispose();﻿  ﻿  ﻿  ﻿  
 }
 ```
-===Reading Data===
+
+## Reading Data
+
 When ArduinoConnector gets data from the serial port, it will fire an event that has the "socketData" signature.  When the event is fired, you can check the `bytesAvailable` variable to see how much data is in the buffer, and you can use one of the following functions to get data :
-  * public function readBytesAsArray():Array
-  * public function readBytesAsString():String
-  * public function readBytesAsByteArray():ByteArray
-  * public function readByte():uint
+  * `public function readBytesAsArray():Array`
+  * `public function readBytesAsString():String`
+  * `public function readBytesAsByteArray():ByteArray`
+  * `public function readByte():uint`
+
 The buffer mirrors the UART, and holds at most 4046 bytes (4k) worth of data.  All the above functions will clear the buffer, with the exception of readByte(), which will only return the top byte from the buffer (FIFO order).
 
-===Sending Data===
+## Sending Data
+
 Before sending data, make sure the port was successfully opened by checking the 'portOpen' variable.  If the port is not open, the write functions will fail and return false.  You can use the following functions to send data to the serial port :
   * public function writeByte(byte:uint):Boolean
   * public function writeString(stringToSend:String):Boolean
