@@ -1,4 +1,6 @@
-#summary ArduinoConnector is an AIR Native Extension that exposes the virtual serial port created by Arduino prototyping board to the Adobe AIR runtime.
+#Summary 
+
+ArduinoConnector is an AIR Native Extension that exposes the virtual serial port created by Arduino prototyping board to the Adobe AIR runtime.
 #labels Phase-Implementation
 
 Connecting Arduino Prototyping board to Adobe AIR through an AIR Native Extension.  Available for Windows and MacOSX.
