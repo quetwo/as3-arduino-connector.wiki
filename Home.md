@@ -32,18 +32,18 @@ protected function closeApp(event:Event):void
 ####Reading Data
 When ArduinoConnector? gets data from the serial port, it will fire an event that has the "socketData" signature. When the event is fired, you can check the bytesAvailable variable to see how much data is in the buffer, and you can use one of the following functions to get data :
 
- * public function readBytesAsArray():Array
- * public function readBytesAsString():String
- * public function readBytesAsByteArray():ByteArray?
- * public function readByte():uint
+ * `public function readBytesAsArray():Array`
+ * `public function readBytesAsString():String`
+ * `public function readBytesAsByteArray():ByteArray?`
+ * `public function readByte():uint`
 
 The buffer mirrors the UART, and holds at most 4046 bytes (4k) worth of data. All the above functions will clear the buffer, with the exception of readByte(), which will only return the top byte from the buffer (FIFO order).
 ####Sending Data
 Before sending data, make sure the port was successfully opened by checking the 'portOpen' variable. If the port is not open, the write functions will fail and return false. You can use the following functions to send data to the serial port :
 
- * public function writeByte(byte:uint):Boolean
- * public function writeString(stringToSend:String):Boolean
- * public function writeBytes(bytesToSend:ByteArray?):Boolean
+ * `public function writeByte(byte:uint):Boolean`
+ * `public function writeString(stringToSend:String):Boolean`
+ * `public function writeBytes(bytesToSend:ByteArray?):Boolean`
 
 The functions will return TRUE if the data was successfully sent, and FALSE if there was an error sending the data. The data is sent in another thread, but is virtually synchronous. There is no send buffer, so there is no need to 'flush' the data.
 
